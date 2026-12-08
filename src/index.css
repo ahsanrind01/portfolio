@@ -2,60 +2,124 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Design system
+  ─────────────
+  Warm paper + near-black ink, one accent (oxide orange) used only for
+  interaction and status. Instrument Serif carries display type, Inter
+  carries reading, JetBrains Mono carries metadata. Everything else is
+  spacing and hairlines.
+*/
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.625rem;
-  }
+    --paper: 244 242 237;
+    --sunk: 235 232 225;
+    --ink: 20 20 19;
+    --soft: 70 68 64;
+    --faint: 98 95 89;
+    --line: 214 210 201;
+    --accent: 186 62 12;
+    --night: 18 18 17;
 
-  body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background-color: #07070A;
-    overflow-x: hidden;
+    --header-h: 64px;
+    color-scheme: light;
   }
 
   html {
-    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  ::selection { background: rgb(var(--accent) / 0.18); }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img, video { display: block; max-width: 100%; }
+}
+
+@layer components {
+  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10; }
+
+  .label {
+    @apply font-mono text-[12px] uppercase tracking-[0.08em] text-faint;
+  }
+
+  .display {
+    @apply font-serif font-normal text-ink;
+    letter-spacing: -0.015em;
+    line-height: 0.98;
+  }
+
+  .h-section {
+    @apply font-serif font-normal text-ink;
+    font-size: clamp(2.4rem, 4.6vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+
+  .rule { @apply border-t border-line; }
+
+  /* Text link with an underline that draws on hover */
+  .link {
+    @apply text-ink underline decoration-line decoration-1 underline-offset-[5px] transition-colors duration-200;
+  }
+  .link:hover { @apply text-accent decoration-accent; }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 h-11 text-[15px] font-medium transition-colors duration-200;
+  }
+  .btn-solid { @apply btn bg-ink text-paper hover:bg-accent; }
+  .btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink; }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-2.5 py-[3px] font-mono text-[11.5px] text-soft;
+  }
+
+  .figure-paper {
+    @apply rounded-2xl border border-line bg-white;
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+/* Reveal-on-scroll. Elements are visible by default; JS opts them in. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-@layer utilities {
-  .font-space {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-  }
-  .font-mono-jb {
-    font-family: 'JetBrains Mono', monospace;
-  }
+.status-dot {
+  width: 7px; height: 7px; border-radius: 999px; background: #2f9e5b;
+  box-shadow: 0 0 0 3px rgb(47 158 91 / 0.15);
 }
 
-@keyframes scrollPulse {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.7; }
+/* Print: résumé page prints clean on A4 / Letter */
+@media print {
+  @page { margin: 14mm 14mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .no-print { display: none !important; }
+  a { text-decoration: none !important; color: inherit !important; }
+  .print-tight { padding: 0 !important; margin: 0 !important; max-width: none !important; }
 }
