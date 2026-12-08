@@ -5,7 +5,7 @@ import { Close, Menu } from './Icons';
 const NAV = [
   { label: 'Work', to: '/#work' },
   { label: 'Experience', to: '/#experience' },
-  { label: 'About', to: '/#about' },
+  { label: 'Skills', to: '/#skills' },
   { label: 'Contact', to: '/#contact' },
 ];
 
@@ -43,26 +43,26 @@ export default function Header() {
   return (
     <header
       className={`no-print fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
-        scrolled || open ? 'border-b border-line bg-paper/90 backdrop-blur-md' : 'border-b border-transparent bg-paper/0'
+        scrolled || open ? 'border-b border-line bg-bg/80 backdrop-blur-md' : 'border-b border-transparent bg-bg/0'
       }`}
     >
       <div className="page flex h-[var(--header-h)] items-center justify-between">
-        <Link to="/" className="group flex items-baseline gap-3" aria-label="Ehsan Ul Haq — home">
-          <span className="text-[15px] font-semibold tracking-[-0.01em]">Ehsan Ul Haq</span>
-          <span className="hidden font-mono text-[11.5px] uppercase tracking-[0.08em] text-faint md:inline">
-            Software Engineer
+        <Link to="/" className="group flex items-center gap-2.5" aria-label="Ehsan Ul Haq — home">
+          <span aria-hidden className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-[15px] font-bold">
+            E<span className="absolute bottom-[7px] right-[6px] h-[5px] w-[5px] rounded-[1px] bg-accent" />
           </span>
+          <span className="text-[15px] font-semibold tracking-[-0.01em]">Ehsan Ul Haq</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 sm:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 sm:flex">
           {NAV.map((item) => (
-            <Link key={item.to} to={item.to} className="text-[14.5px] text-soft transition-colors hover:text-ink">
+            <Link key={item.to} to={item.to} className="rounded-lg px-3 py-1.5 text-[14px] text-muted transition-colors hover:bg-surface hover:text-fg">
               {item.label}
             </Link>
           ))}
           <Link
             to="/resume"
-            className="inline-flex h-9 items-center rounded-full border border-ink/20 px-4 text-[14px] font-medium transition-colors hover:border-ink"
+            className="ml-2 inline-flex h-9 items-center rounded-lg border border-line bg-surface px-3.5 text-[14px] font-medium transition-colors hover:border-dim"
           >
             Résumé
           </Link>
@@ -85,12 +85,12 @@ export default function Header() {
         id="mobile-nav"
         aria-label="Mobile"
         hidden={!open}
-        className="border-t border-line bg-paper sm:hidden"
+        className="border-t border-line bg-bg sm:hidden"
       >
         <ul className="page flex flex-col py-3">
           {[...NAV, { label: 'Résumé', to: '/resume' }].map((item) => (
             <li key={item.to}>
-              <Link to={item.to} className="flex items-center justify-between border-b border-line/70 py-4 font-serif text-[28px] leading-none">
+              <Link to={item.to} className="flex items-center justify-between border-b border-line/70 py-4 text-[22px] font-semibold tracking-[-0.02em]">
                 {item.label}
               </Link>
             </li>

@@ -7,9 +7,9 @@ const ROWS = [
 ];
 
 /** A real run of Cortex's evaluation harness, as published in the repository README. */
-export default function EvalCard() {
+export default function EvalCard({ compact = false }: { compact?: boolean }) {
   return (
-    <figure className="w-full min-w-0 max-w-[560px] overflow-hidden rounded-xl border border-white/10 bg-[#0c0c0b] font-mono text-[12px] text-[#d9d6cf] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
+    <figure className="w-full min-w-0 max-w-[560px] overflow-hidden rounded-xl border border-white/10 bg-[#0b0c0f] font-mono text-[12px] text-[#d9d6cf] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5 text-[11px] text-white/60">
         <span className="h-2 w-2 rounded-full bg-white/15" />
         <span className="h-2 w-2 rounded-full bg-white/15" />
@@ -30,7 +30,7 @@ export default function EvalCard() {
             </tr>
           </thead>
           <tbody>
-            {ROWS.map(([id, kw, conf, ms]) => (
+            {(compact ? ROWS.slice(0, 4) : ROWS).map(([id, kw, conf, ms]) => (
               <tr key={id} className="border-t border-white/5">
                 <td className="py-1.5 pr-4">{id}</td>
                 <td className="py-1.5 pr-4 text-[#7fd1a0]">PASS</td>
@@ -42,7 +42,7 @@ export default function EvalCard() {
           </tbody>
         </table>
       </div>
-      <figcaption className="border-t border-white/10 px-4 py-2.5 text-[11px] text-white/60">
+      <figcaption className={`border-t border-white/10 px-4 py-2.5 text-[11px] text-white/60 ${compact ? 'hidden' : ''}`}>
         Sample run from the repository README · golden datasets: forex-academy, nexus-trade
       </figcaption>
     </figure>

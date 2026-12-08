@@ -1,10 +1,10 @@
 /** Excerpt of lib/domain/feature_policy.dart from the Homeledger repository. */
-export default function PolicyCard() {
+export default function PolicyCard({ compact = false }: { compact?: boolean }) {
   const k = 'text-[#e3a37a]';
   const t = 'text-[#9cc7e8]';
   const c = 'text-white/60';
   return (
-    <figure className="w-full min-w-0 max-w-[560px] overflow-hidden rounded-xl border border-white/10 bg-[#0c0c0b] font-mono text-[12px] leading-[1.7] text-[#d9d6cf] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
+    <figure className="w-full min-w-0 max-w-[560px] overflow-hidden rounded-xl border border-white/10 bg-[#0b0c0f] font-mono text-[12px] leading-[1.7] text-[#d9d6cf] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]">
       <div className="border-b border-white/10 px-4 py-2.5 text-[11px] text-white/60">lib/domain/feature_policy.dart</div>
       <pre className="overflow-x-auto px-4 py-4">
         <code>
@@ -28,7 +28,7 @@ export default function PolicyCard() {
           {'  }\n}'}
         </code>
       </pre>
-      <figcaption className="border-t border-white/10 px-4 py-2.5 text-[11px] text-white/60">
+      <figcaption className={`border-t border-white/10 px-4 py-2.5 text-[11px] text-white/60 ${compact ? 'hidden' : ''}`}>
         Abridged from the repository · free features listed in part
       </figcaption>
     </figure>

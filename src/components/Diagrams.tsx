@@ -9,24 +9,24 @@ import type { ReactNode } from 'react';
 type Tone = 'neutral' | 'store' | 'model' | 'accent';
 
 const toneClass: Record<Tone, string> = {
-  neutral: 'border-[#d6d2c9] bg-[#faf9f6]',
-  store: 'border-[#b9cbe0] bg-[#eef4fb]',
-  model: 'border-[#c9c0e6] bg-[#f3f0fb]',
-  accent: 'border-[#e8b79b] bg-[#fcf1ea]',
+  neutral: 'border-line bg-raised',
+  store: 'border-[#2b4a6b] bg-[#122033]',
+  model: 'border-[#43386b] bg-[#1b1730]',
+  accent: 'border-accent/50 bg-accent/10',
 };
 
 function Node({ title, sub, tone = 'neutral' }: { title: string; sub?: string; tone?: Tone }) {
   return (
     <div className={`min-w-0 flex-1 rounded-lg border px-3 py-2.5 ${toneClass[tone]}`}>
-      <p className="text-[14px] font-medium leading-snug text-ink">{title}</p>
-      {sub && <p className="mt-0.5 font-mono text-[11px] leading-snug text-faint">{sub}</p>}
+      <p className="text-[14px] font-medium leading-snug text-fg">{title}</p>
+      {sub && <p className="mt-0.5 font-mono text-[11px] leading-snug text-muted">{sub}</p>}
     </div>
   );
 }
 
 function Arrow() {
   return (
-    <div aria-hidden className="flex shrink-0 items-center justify-center text-faint md:px-1">
+    <div aria-hidden className="flex shrink-0 items-center justify-center text-dim md:px-1">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="rotate-90 md:rotate-0">
         <path d="M5 12h14M13 6l6 6-6 6" />
       </svg>
@@ -37,7 +37,7 @@ function Arrow() {
 function Lane({ label, children }: { label: string; children: ReactNode[] }) {
   return (
     <div>
-      <p className="label mb-3">{label}</p>
+      <p className="eyebrow mb-3">{label}</p>
       <ol className="flex flex-col gap-1 md:flex-row md:items-stretch">
         {children.map((child, i) => (
           <li key={i} className="flex flex-col md:flex-row md:items-stretch md:flex-1 min-w-0">
@@ -53,8 +53,8 @@ function Lane({ label, children }: { label: string; children: ReactNode[] }) {
 function Frame({ children, caption }: { children: ReactNode; caption: string }) {
   return (
     <figure>
-      <div className="figure-paper space-y-8 p-5 sm:p-8">{children}</div>
-      <figcaption className="mt-3 text-[14px] text-faint">{caption}</figcaption>
+      <div className="card grid-bg space-y-8 p-5 sm:p-8">{children}</div>
+      <figcaption className="mt-3 text-[14px] text-dim">{caption}</figcaption>
     </figure>
   );
 }
@@ -71,7 +71,7 @@ export function CortexDiagram() {
           <Node key="e" title="PostgreSQL" sub="pgvector HNSW + tsvector GIN" tone="store" />,
         ]}
       </Lane>
-      <div className="rule" />
+      <div className="border-t border-line" />
       <Lane label="Query">
         {[
           <Node key="a" title="Question + history" sub="per-project conversation" />,
@@ -95,7 +95,7 @@ export function HomeledgerDiagram() {
           <Node key="c" title="Domain (pure Dart)" sub="isPaid · progress · rule resolver" tone="model" />,
         ]}
       </Lane>
-      <div className="rule" />
+      <div className="border-t border-line" />
       <Lane label="Data stays on the device">
         {[
           <Node key="a" title="Riverpod providers" sub="reactive state" />,

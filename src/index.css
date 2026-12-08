@@ -5,30 +5,31 @@
 /*
   Design system
   ─────────────
-  Warm paper + near-black ink, one accent (oxide orange) used only for
-  interaction and status. Instrument Serif carries display type, Inter
-  carries reading, JetBrains Mono carries metadata. Everything else is
-  spacing and hairlines.
+  A dark, product-like surface — the place engineers actually work.
+  Geist for reading, Geist Mono for data. One warm accent for actions;
+  green and red appear only where they mean bid and ask.
 */
 @layer base {
   :root {
-    --paper: 244 242 237;
-    --sunk: 235 232 225;
-    --ink: 20 20 19;
-    --soft: 70 68 64;
-    --faint: 98 95 89;
-    --line: 214 210 201;
-    --accent: 186 62 12;
-    --night: 18 18 17;
+    --bg: 10 11 13;
+    --surface: 18 20 24;
+    --raised: 26 29 35;
+    --line: 38 42 50;
+    --fg: 237 239 243;
+    --muted: 160 166 178;
+    --dim: 128 134 147;
+    --accent: 255 122 69;
+    --bid: 52 211 153;
+    --ask: 248 113 113;
 
-    --header-h: 64px;
-    color-scheme: light;
+    --header-h: 60px;
+    color-scheme: dark;
   }
 
   html {
     -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-    scroll-padding-top: calc(var(--header-h) + 16px);
+    scroll-padding-top: calc(var(--header-h) + 20px);
+    background: rgb(var(--bg));
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -36,89 +37,93 @@
   }
 
   body {
-    @apply bg-paper text-ink font-sans antialiased;
-    font-size: 17px;
+    @apply bg-bg text-fg font-sans antialiased;
+    font-size: 16px;
     line-height: 1.6;
-    font-feature-settings: 'ss01', 'cv11';
   }
 
-  ::selection { background: rgb(var(--accent) / 0.18); }
+  ::selection { background: rgb(var(--accent) / 0.3); }
 
   :focus-visible {
     outline: 2px solid rgb(var(--accent));
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
   img, video { display: block; max-width: 100%; }
 }
 
 @layer components {
-  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10; }
+  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
 
-  .label {
-    @apply font-mono text-[12px] uppercase tracking-[0.08em] text-faint;
+  .eyebrow {
+    @apply font-mono text-[12px] uppercase tracking-[0.12em] text-dim;
   }
 
-  .display {
-    @apply font-serif font-normal text-ink;
-    letter-spacing: -0.015em;
-    line-height: 0.98;
+  .h2 {
+    @apply text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-fg;
   }
 
-  .h-section {
-    @apply font-serif font-normal text-ink;
-    font-size: clamp(2.4rem, 4.6vw, 4rem);
-    line-height: 1;
-    letter-spacing: -0.015em;
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
   }
-
-  .rule { @apply border-t border-line; }
-
-  /* Text link with an underline that draws on hover */
-  .link {
-    @apply text-ink underline decoration-line decoration-1 underline-offset-[5px] transition-colors duration-200;
-  }
-  .link:hover { @apply text-accent decoration-accent; }
 
   .btn {
-    @apply inline-flex items-center gap-2 rounded-full px-5 h-11 text-[15px] font-medium transition-colors duration-200;
+    @apply inline-flex h-11 items-center gap-2 rounded-xl px-4 text-[15px] font-medium transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98];
   }
-  .btn-solid { @apply btn bg-ink text-paper hover:bg-accent; }
-  .btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink; }
-
-  .chip {
-    @apply inline-flex items-center rounded-full border border-line px-2.5 py-[3px] font-mono text-[11.5px] text-soft;
+  .btn-primary { @apply btn bg-accent text-[#140a05] hover:bg-[#ff9166]; }
+  .btn-secondary { @apply btn border border-line bg-surface text-fg hover:border-dim; }
+  .btn-icon {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface text-muted transition-colors hover:border-dim hover:text-fg;
   }
 
-  .figure-paper {
-    @apply rounded-2xl border border-line bg-white;
+  .tag {
+    @apply inline-flex items-center rounded-md border border-line bg-raised/60 px-2 py-[3px] font-mono text-[11.5px] leading-[1.4] text-muted;
+  }
+
+  .link {
+    @apply text-fg underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+  }
+
+  /* Faint engineering grid behind media panels */
+  .grid-bg {
+    background-color: rgb(var(--surface));
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
 }
 
-/* Reveal-on-scroll. Elements are visible by default; JS opts them in. */
+/* Reveal-on-scroll. Visible by default; JS opts elements in. */
 .js .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(12px);
+  transition: opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--d, 0ms);
 }
 .js .reveal.is-in { opacity: 1; transform: none; }
 
+/* Order-book row flashes */
+@keyframes flash-bid { from { background: rgb(var(--bid) / 0.22); } to { background: transparent; } }
+@keyframes flash-ask { from { background: rgb(var(--ask) / 0.22); } to { background: transparent; } }
+@keyframes flash-me { from { background: rgb(var(--accent) / 0.32); } to { background: rgb(var(--accent) / 0.08); } }
+.flash-bid { animation: flash-bid 900ms ease-out; }
+.flash-ask { animation: flash-ask 900ms ease-out; }
+.flash-me { animation: flash-me 1200ms ease-out forwards; }
+
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.live-dot { width: 7px; height: 7px; border-radius: 999px; background: rgb(var(--bid)); animation: pulse-dot 1.8s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-.status-dot {
-  width: 7px; height: 7px; border-radius: 999px; background: #2f9e5b;
-  box-shadow: 0 0 0 3px rgb(47 158 91 / 0.15);
-}
-
-/* Print: résumé page prints clean on A4 / Letter */
+/* Print: the résumé prints as a clean light document */
 @media print {
-  @page { margin: 14mm 14mm; }
-  body { background: #fff; font-size: 10.5pt; }
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; color: #111 !important; font-size: 10.5pt; }
   .no-print { display: none !important; }
   a { text-decoration: none !important; color: inherit !important; }
   .print-tight { padding: 0 !important; margin: 0 !important; max-width: none !important; }

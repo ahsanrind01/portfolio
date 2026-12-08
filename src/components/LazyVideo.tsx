@@ -91,7 +91,7 @@ export default function LazyVideo({ src, poster, label, className = '', priority
       <button
         type="button"
         onClick={toggle}
-        className="absolute bottom-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-opacity hover:bg-black/75"
+        className="absolute bottom-3 right-3 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-opacity hover:bg-black/75"
         aria-label={playing ? `Pause ${label}` : `Play ${label}`}
       >
         {playing ? <Pause size={14} /> : <Play size={14} />}

@@ -32,13 +32,11 @@ export const experience: ExperienceItem[] = [
     role: 'MERN Stack Developer Intern',
     period: 'Jul – Sep 2026',
     place: 'Remote',
-    summary:
-      'Eight-week internship building Voyago, a travel and tourism web platform, from first screen to deployment.',
+    summary: 'Built Voyago, a travel platform, from first screen to deployment.',
     points: [
-      'Built React interfaces and Express REST APIs for destination discovery, favourites, trip and itinerary planning, service bookings, and reviews and ratings.',
-      'Designed the MongoDB models (Mongoose) for users, destinations, trips, services, bookings, reviews and user preferences, plus a preference-based recommendation feature.',
-      'Implemented JWT authentication with bcrypt password hashing and protected routes.',
-      'Deployed the frontend to Vercel and the API to Render, with MongoDB Atlas as the database.',
+      'React UI and Express REST APIs for discovery, trip planning, bookings and reviews.',
+      'MongoDB data models plus a preference-based recommendation feature.',
+      'JWT auth with bcrypt; deployed on Vercel, Render and MongoDB Atlas.',
     ],
     stack: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'Vercel', 'Render'],
   },
