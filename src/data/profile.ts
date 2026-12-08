@@ -78,8 +78,11 @@ export const capabilities: CapabilityGroup[] = [
   {
     title: 'AI & retrieval',
     summary: 'Grounded LLM features with citations, and an eval harness to check them.',
-    items: ['RAG pipelines', 'Hybrid search (vector + full-text)', 'Embeddings (ONNX, local)', 'Vercel AI SDK', 'Tool calling', 'Groq / OpenAI / Anthropic APIs'],
-    evidence: [{ label: 'Cortex', slug: 'cortex' }],
+    items: ['Multi-agent pipelines', 'LLM evals', 'RAG pipelines', 'Hybrid search (vector + full-text)', 'Embeddings (ONNX, local)', 'Vercel AI SDK', 'Tool calling', 'Gemini / Groq APIs'],
+    evidence: [
+      { label: 'Prospera', slug: 'prospera' },
+      { label: 'Cortex', slug: 'cortex' },
+    ],
   },
   {
     title: 'Mobile & frontend',

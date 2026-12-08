@@ -195,10 +195,7 @@ export default function OrderBookDemo() {
     <div ref={rootRef} className="card overflow-hidden shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)]">
       {/* Title bar */}
       <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <div className="flex items-center gap-2.5">
-          <span className={reduced ? 'h-[7px] w-[7px] rounded-full bg-dim' : 'live-dot'} aria-hidden />
-          <span className="font-mono text-[12px] text-muted">BTC / USDT</span>
-        </div>
+        <span className="font-mono text-[12px] text-muted">BTC / USDT</span>
         <span className="font-mono text-[11px] text-dim">matching engine · simulated</span>
       </div>
 

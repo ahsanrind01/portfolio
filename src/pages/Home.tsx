@@ -4,7 +4,7 @@ import { projects, type Project } from '../data/projects';
 import { capabilities, education, experience, profile } from '../data/profile';
 import { useMeta } from '../lib/hooks';
 import ProjectMedia from '../components/ProjectMedia';
-import OrderBookDemo from '../components/OrderBookDemo';
+import SystemsDemo from '../components/SystemsDemo';
 import { ArrowRight, ArrowUpRight, Check, Copy, GitHub, LinkedIn, Mail } from '../components/Icons';
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
@@ -14,7 +14,7 @@ function Hero() {
     <section aria-labelledby="hero-title" className="page grid items-center gap-12 pb-8 pt-10 sm:pt-16 lg:min-h-[calc(100svh-var(--header-h))] lg:grid-cols-12 lg:gap-10 lg:pb-16">
       <div className="lg:col-span-6">
         <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[13px] text-muted">
-          <span className="live-dot" aria-hidden /> Open to full-stack roles · {profile.location}
+          Open to full-stack roles · {profile.location}
         </p>
 
         <h1 id="hero-title" className="mt-7 text-[clamp(2.6rem,6vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
@@ -56,10 +56,9 @@ function Hero() {
       </div>
 
       <div className="min-w-0 lg:col-span-6">
-        <OrderBookDemo />
+        <SystemsDemo />
         <p className="mt-3 text-[13px] leading-snug text-dim">
-          <span className="text-muted">Try it.</span> A browser-sized model of the matching rules I built for{' '}
-          <Link to="/work/nexustrade" className="link text-muted">NexusTrade</Link> — price-time priority and partial fills.
+          One simplified path through each project. Pick a tab, or open the case study.
         </p>
       </div>
     </section>
@@ -78,22 +77,26 @@ function SectionHead({ id, eyebrow, title, children }: { id: string; eyebrow: st
   );
 }
 
-function ProjectCard({ p, className, delay }: { p: Project; className: string; delay: number }) {
+function ProjectCard({ p, className, delay, featured = false }: { p: Project; className: string; delay: number; featured?: boolean }) {
   return (
-    <article className={`reveal group card relative flex min-w-0 flex-col overflow-hidden transition-colors duration-300 hover:border-dim/70 ${className}`} style={d(delay)}>
-      <div className="relative border-b border-line">
+    <article
+      className={`reveal group card relative flex min-w-0 flex-col overflow-hidden transition-colors duration-300 hover:border-dim/70 ${featured ? 'lg:grid lg:grid-cols-12' : ''} ${className}`}
+      style={d(delay)}
+    >
+      <div className={`relative border-b border-line ${featured ? 'lg:col-span-7 lg:border-b-0 lg:border-r' : ''}`}>
         <ProjectMedia slug={p.slug} compact />
       </div>
-      <div className="flex flex-1 flex-col p-6">
+      <div className={`flex flex-1 flex-col p-6 ${featured ? 'lg:col-span-5 lg:p-8' : ''}`}>
         <p className="flex items-center gap-2 font-mono text-[12px] text-dim">
           <span className="text-accent">{p.index}</span> {p.kind}
         </p>
-        <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.02em]">
+        <h3 className={`mt-2 font-semibold tracking-[-0.02em] ${featured ? 'text-[26px]' : 'text-[22px]'}`}>
           <Link to={`/work/${p.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
             {p.name}
           </Link>
         </h3>
         <p className="mt-1.5 text-[15.5px] leading-snug text-muted">{p.tagline}</p>
+        {featured && <p className="mt-4 text-[14.5px] leading-relaxed text-muted/90">{p.summary}</p>}
         <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Main technologies">
           {p.tags.map((t) => <li key={t} className="tag">{t}</li>)}
         </ul>
@@ -124,17 +127,17 @@ function ProjectCard({ p, className, delay }: { p: Project; className: string; d
 }
 
 function Work() {
-  const spans = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7'];
+  const spans = ['lg:col-span-12', 'lg:col-span-6', 'lg:col-span-6', 'lg:col-span-6', 'lg:col-span-6'];
   return (
     <section aria-labelledby="work" className="page py-14 sm:py-20">
-      <SectionHead id="work" eyebrow="Selected work" title="Four projects, built end to end.">
+      <SectionHead id="work" eyebrow="Selected work" title="Five projects, built end to end.">
         <a href={profile.github.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[14px] text-muted hover:text-fg">
           More on GitHub <ArrowUpRight size={14} />
         </a>
       </SectionHead>
       <div className="grid gap-5 lg:grid-cols-12">
         {projects.map((p, i) => (
-          <ProjectCard key={p.slug} p={p} className={spans[i]} delay={(i % 2) * 80} />
+          <ProjectCard key={p.slug} p={p} className={spans[i]} delay={(i % 2) * 80} featured={i === 0} />
         ))}
       </div>
     </section>

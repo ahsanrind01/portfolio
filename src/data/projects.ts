@@ -1,4 +1,4 @@
-export type ProjectSlug = 'nexustrade' | 'cortex' | 'planora' | 'homeledger';
+export type ProjectSlug = 'prospera' | 'nexustrade' | 'cortex' | 'planora' | 'homeledger';
 
 export interface Decision { title: string; why: string; tradeoff: string }
 export interface Challenge { title: string; problem: string; solution: string }
@@ -27,6 +27,7 @@ export interface Project {
   architecture:
     | { kind: 'image'; src: string; alt: string; caption: string; width: number; height: number }
     | { kind: 'cortex' }
+    | { kind: 'prospera' }
     | { kind: 'homeledger' };
   decisions: Decision[];
   challenges: Challenge[];
@@ -37,8 +38,87 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: 'nexustrade',
+    slug: 'prospera',
     index: '01',
+    name: 'Prospera',
+    kind: 'AI agents · Full-stack',
+    year: '2026',
+    tagline: 'A multi-agent AI system that finds, audits and qualifies sales leads.',
+    summary:
+      'Fourteen agent modules find local businesses, audit their websites, score the opportunity and draft outreach — with a blind second opinion, evidence gates and a human approval step before anything is sent.',
+    hook: 'Fourteen agents, a blind arbiter, and no message sent without approval.',
+    tags: ['Multi-agent LLM', 'Node.js', 'PostgreSQL', 'Playwright'],
+    role: 'Solo — agent pipeline, API, operator console',
+    platform: 'Web app · Express API',
+    stack: ['TypeScript', 'Node.js', 'Express', 'React', 'PostgreSQL', 'Drizzle ORM', 'Gemini API', 'Playwright', 'Browserless', 'Apify', 'Zod', 'Pino', 'Tailwind CSS'],
+    links: { source: 'https://github.com/ahsanrind01/Prospera' },
+    facts: [
+      { value: '14', label: 'agent modules' },
+      { value: '50+', label: 'evaluation scripts' },
+      { value: '0', label: 'messages sent without approval' },
+    ],
+    problem:
+      'Finding good sales leads is mostly research: is the business real, is its website losing customers, can it pay, who do you contact? Prospera automates that research — but an LLM that guesses is worse than none, so every score has to be backed by evidence and checked twice.',
+    built: [
+      'Discovery from Google Maps and web search, with deduplication',
+      'Website crawl plus desktop and mobile screenshot audits',
+      'Money and pain signals with deterministic qualification gates',
+      'A scoring agent and a blind arbiter that never sees its answer',
+      'Offer, contact-strategy and drafting agents for outreach',
+      'Operator console: lead board, live agent trace, evidence view',
+      'Calibration loop that proposes weights from real outcomes',
+      'Golden datasets and 50+ evaluation scripts',
+    ],
+    architecture: { kind: 'prospera' },
+    decisions: [
+      {
+        title: 'A second, blind opinion',
+        why: 'The arbiter scores each lead on the same 7-dimension rubric without seeing the scoring agent’s result. Large per-dimension gaps are flagged instead of averaged away.',
+        tradeoff: 'Two LLM calls per lead.',
+      },
+      {
+        title: 'Deterministic rules around the LLM',
+        why: 'Evidence ceilings cap any score the evidence can’t support, and money/pain gates decide which leads earn the expensive research.',
+        tradeoff: 'Rules need tuning per industry.',
+      },
+      {
+        title: 'Humans approve every message',
+        why: 'The send route refuses any lead that hasn’t been explicitly approved — autonomous sending is disabled in code.',
+        tradeoff: 'Slower than full automation, on purpose.',
+      },
+      {
+        title: 'Calibrate from outcomes',
+        why: 'Weight changes come from won/lost results using a Wilson 95% lower bound, need 30+ samples, move at most ±15 and wait for an operator to apply them.',
+        tradeoff: 'Needs real outcome data before it helps.',
+      },
+    ],
+    challenges: [
+      {
+        title: 'Scraped pages can carry prompt injection',
+        problem: 'Website text ends up inside LLM prompts.',
+        solution: 'Untrusted content is sanitised, length-capped, labelled as data and checked for injection patterns before it reaches a prompt — with its own eval script.',
+      },
+      {
+        title: 'Crawling arbitrary URLs safely',
+        problem: 'A lead’s “website” could point at an internal address.',
+        solution: 'URLs are resolved first and blocked if they land on private, loopback or cloud-metadata ranges (SSRF protection).',
+      },
+      {
+        title: 'Long, paid runs that survive crashes',
+        problem: 'A run takes minutes and many metered API calls.',
+        solution: 'Runs hold a lease and resume after a restart; idempotency keys stop duplicate runs; per-provider circuit breakers and budgets stop runaway spend.',
+      },
+    ],
+    next: [
+      'Write a README with setup steps and the architecture.',
+      'Split the 2,000-line lead processor into smaller stage modules.',
+      'Publish precision numbers from the golden set.',
+    ],
+    seo: 'Case study: Prospera, a multi-agent AI lead-generation system with a blind arbiter, evidence gates, prompt-injection defences, human approval and outcome-based calibration.',
+  },
+  {
+    slug: 'nexustrade',
+    index: '03',
     name: 'NexusTrade',
     kind: 'Distributed systems',
     year: '2026',
@@ -206,7 +286,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'planora',
-    index: '03',
+    index: '04',
     name: 'Planora',
     kind: 'Full-stack · Mobile',
     year: '2026',
@@ -297,7 +377,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'homeledger',
-    index: '04',
+    index: '05',
     name: 'Homeledger',
     kind: 'Mobile · Offline-first',
     year: '2026',
@@ -364,5 +444,8 @@ export const projects: Project[] = [
     seo: 'Case study: Homeledger, an offline-first Flutter app with Drift, a single feature-policy function, on-device PDF export and 260+ tests.',
   },
 ];
+
+const ORDER: ProjectSlug[] = ['prospera', 'cortex', 'nexustrade', 'planora', 'homeledger'];
+projects.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 
 export const getProject = (slug: string | undefined) => projects.find((p) => p.slug === slug);

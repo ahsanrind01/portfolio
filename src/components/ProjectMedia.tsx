@@ -3,6 +3,7 @@ import LazyVideo from './LazyVideo';
 import Phone from './Phone';
 import EvalCard from './EvalCard';
 import PolicyCard from './PolicyCard';
+import AgentTrace from './AgentTrace';
 
 /** Each project gets the visual that best shows what it is — not a uniform thumbnail. */
 export default function ProjectMedia({
@@ -61,6 +62,15 @@ export default function ProjectMedia({
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface to-transparent" />
   );
   const top = compact ? '!items-start pt-8' : '';
+
+  if (slug === 'prospera') {
+    return (
+      <div className={`${panel} ${top}`}>
+        <AgentTrace compact={compact} />
+        {fade}
+      </div>
+    );
+  }
 
   if (slug === 'cortex') {
     return (

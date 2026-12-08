@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router';
 import { getProject, projects } from '../data/projects';
 import { useMeta } from '../lib/hooks';
 import ProjectMedia from '../components/ProjectMedia';
-import { CortexDiagram, HomeledgerDiagram } from '../components/Diagrams';
+import { CortexDiagram, HomeledgerDiagram, ProsperaDiagram } from '../components/Diagrams';
+import OrderBookDemo from '../components/OrderBookDemo';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, GitHub } from '../components/Icons';
 import NotFound from './NotFound';
 
@@ -137,10 +138,29 @@ export default function CaseStudy() {
             </figure>
           ) : p.architecture.kind === 'cortex' ? (
             <CortexDiagram />
+          ) : p.architecture.kind === 'prospera' ? (
+            <ProsperaDiagram />
           ) : (
             <HomeledgerDiagram />
           )}
         </Section>
+
+        {p.slug === 'nexustrade' && (
+          <Section n={num()} title="Try the matching rules">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="min-w-0 lg:col-span-7">
+                <OrderBookDemo />
+              </div>
+              <div className="lg:col-span-5">
+                <p className="text-[15.5px] leading-relaxed text-muted">
+                  A small in-browser model of the engine’s rules: orders match by best price, then by arrival time, and a large order
+                  fills across several price levels. Bots keep the book moving — send a market order and watch it walk the book.
+                </p>
+                <p className="mt-3 text-[13.5px] text-dim">Simulated in your browser. The real engine runs on Kafka and Redis.</p>
+              </div>
+            </div>
+          </Section>
+        )}
 
         <Section n={num()} title="Key decisions">
           <div className="grid gap-4 md:grid-cols-2">

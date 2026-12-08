@@ -112,8 +112,6 @@
 .flash-ask { animation: flash-ask 900ms ease-out; }
 .flash-me { animation: flash-me 1200ms ease-out forwards; }
 
-@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.live-dot { width: 7px; height: 7px; border-radius: 999px; background: rgb(var(--bid)); animation: pulse-dot 1.8s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }

@@ -107,3 +107,28 @@ export function HomeledgerDiagram() {
     </Frame>
   );
 }
+
+export function ProsperaDiagram() {
+  return (
+    <Frame caption="Cheap, deterministic checks run first so the expensive agents only see leads worth researching. Nothing is sent until an operator approves it.">
+      <Lane label="Research">
+        {[
+          <Node key="a" title="Finder" sub="Google Maps · web search · dedupe" />,
+          <Node key="b" title="Enrichment" sub="crawl · screenshots · socials" tone="model" />,
+          <Node key="c" title="Signal gates" sub="money · pain · evidence" tone="accent" />,
+          <Node key="d" title="Buyer intelligence" sub="decision maker · timing" tone="model" />,
+        ]}
+      </Lane>
+      <div className="border-t border-line" />
+      <Lane label="Decide & act">
+        {[
+          <Node key="a" title="Scoring agent" sub="7-dimension rubric" tone="model" />,
+          <Node key="b" title="Blind arbiter" sub="independent score · ceilings" tone="accent" />,
+          <Node key="c" title="Offer · contact · draft" sub="evidence-grounded outreach" tone="model" />,
+          <Node key="d" title="Human approval" sub="send route refuses otherwise" tone="accent" />,
+          <Node key="e" title="PostgreSQL" sub="leads · traces · outcomes" tone="store" />,
+        ]}
+      </Lane>
+    </Frame>
+  );
+}
