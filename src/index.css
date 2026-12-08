@@ -118,10 +118,20 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Print: the résumé prints as a clean light document */
+/* Résumé document: a system font every ATS and PDF reader handles, and no
+   ligatures, so "fi"/"fl" extract as two plain letters. */
+.resume-doc {
+  font-family: Arial, Helvetica, sans-serif;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0;
+}
+
+/* Print: the résumé prints as a clean light document on one US Letter page */
 @media print {
-  @page { margin: 14mm; }
+  @page { size: letter; margin: 0.5in 0.6in; }
   html, body { background: #fff !important; color: #111 !important; font-size: 10.5pt; }
+  :root { color-scheme: light !important; }
+  main { padding-top: 0 !important; }
   .no-print { display: none !important; }
   a { text-decoration: none !important; color: inherit !important; }
   .print-tight { padding: 0 !important; margin: 0 !important; max-width: none !important; }

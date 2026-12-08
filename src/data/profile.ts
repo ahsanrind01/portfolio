@@ -12,7 +12,7 @@ export const profile = {
     display: 'linkedin.com/in/ehsan-ul-haq-rind',
     href: 'https://www.linkedin.com/in/ehsan-ul-haq-rind',
   },
-  siteUrl: 'https://portfolio-lake-two-12.vercel.app',
+  siteUrl: 'https://ehsanrind-portfolio.vercel.app',
   sourceUrl: 'https://github.com/ahsanrind01/portfolio',
 } as const;
 
